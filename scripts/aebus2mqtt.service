@@ -1,0 +1,11 @@
+[Unit]
+Description=AEBus MQTT Service
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=30
+ExecStart=/usr/local/bin/aebus2mqtt/aebus2mqtt --config_path /etc/aebus2mqtt.ini
+  
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+logs/*out*
+*__pycache__*
+build/*
+local/*
+dist/x86_64/*
+dist/aarch64/*
