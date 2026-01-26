@@ -16,6 +16,8 @@ from aebus2mqtt.paho_client import PahoClient
 import can
 from can.notifier import MessageRecipient
 from can.bus import BusABC
+import mqtt
+import time
 
 # Ensure we don't blow up if there's no such thing as stdout on the system.
 if sys.stdout is None:
@@ -157,10 +159,21 @@ async def main() -> None:
 
         notifier = can.Notifier(bus, listeners, loop = loop)
 
+        last_published_time: int = 0
+
         try:
             while True:
                 await asyncio.sleep(config['mqtt_publish_interval'])
-                mqtt_client.publish(battery_data_store.get_data())
+
+                if (len(battery_data_store.get_data()) > 0):
+                    if (last_published_time < battery_data_store.last_update_time):
+                        try:
+                            mqtt_client.publish(battery_data_store.get_data())
+                            last_published_time = time.time()
+                        except mqtt.MQTTException as me:
+                            logger.exception(msg="Exception publishing to mqtt", exc_info=me)
+                    else:
+                        logger.warning("Battery data is stale. Check can interace.")
                 if config['profile']: log_memory_info("In main task loop, after mqtt publish.")
 
         except asyncio.CancelledError as e:

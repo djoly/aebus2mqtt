@@ -4,6 +4,7 @@ class BatteryDataStore:
 
     def __init__(self):
         self.data = {}
+        self.last_update_time: int = 0
 
     
     def set_battery_data(self, source_address: int, path: str, data):

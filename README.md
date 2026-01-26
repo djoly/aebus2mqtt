@@ -144,7 +144,7 @@ $ python3 main.py
 Use mosquitto_sub to receive published battery data.
 
 ```bash
-$ mosquitto_sub -h localhost -p 1883 -t eflexbatteries
+$ mosquitto_sub -h localhost -p 1883 -t batteries
 ```
 
 ### Regex to generate python-can Message objects from candump logs
