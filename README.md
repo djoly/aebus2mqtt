@@ -171,7 +171,7 @@ $ pytest
 
 ### Adding support for additional PGNs
 
-This software uses a message router and message handlers. Each PGN gets its own message handler, and will extend either J1939MessageHandler or N2KMessageHandler. Message Handlers must implement three methods:
+This software uses a message router and message handlers. Each PGN gets its own message handler, and will extend either J1939MessageHandler or N2KMessageHandler. Message Handlers must implement two methods:
 
 - _get_pgn: Returns the PGN of the message to be handled. If the router receives a message with the specified PGN, the received message will be passed to that handler.
 - handle_data: Handle the received data.
